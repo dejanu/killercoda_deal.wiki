@@ -135,5 +135,27 @@ kubectl logs deployment/webapp --all-containers
 
 # declarative
 kubectl create deployment webapp --image=dejanualex/gohello:1.0  --dry-run=client -oyaml | tee test
+
+##### NGNIX
+
+# imperative
+kubectl create deploy nginx-deploy --image=nginx:latest --replicas=2
+
+# create declarative
+kubectl create deploy nginx-deploy --image=nginx:latest --replicas=2 -oyaml | tee dep.yaml
+kubectl apply -f dep.yaml
+
+kubectl expose deploy webapp --name=webapp-svc --type="ClusterIP" --port=8080 --target-port=8888
+kubectl expose deployment nginx-deploy --name=webapp-svc  --port=8080 --target-port=80
+
+kubectl run curlpod -i --tty --image=dejanualex/curlopenssl:1.0 --rm -- sh
+curl webapp-svc.default.svc.cluster.local:8080
+
+# create service
+kubectl expose deployment nginx-deploy --name=webapp-svc  --port=8080 --target-port=80
+
+# pathc
+kubectl patch svc webapp-svc -p '{"spec": {"type": "LoadBalancer"}}'
+
 ```
 
