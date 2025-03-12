@@ -132,5 +132,8 @@ kubectl set image deployment webapp <container>=dejanualex/go_hello:1.1
 
 # after upgrade we should have logs
 kubectl logs deployment/webapp --all-containers
+
+# declarative
+kubectl create deployment webapp --image=dejanualex/gohello:1.0  --dry-run=client -oyaml | tee test
 ```
 
