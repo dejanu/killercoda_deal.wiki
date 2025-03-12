@@ -128,7 +128,7 @@ kubectl get po -ojsonpath="{.items[*].spec.containers[*]}" | jq .
 kubectl edit deploy webapp
 
 # kubectl set image
-kubectl set image deployment webapp <container>=dejanualex/go_hello:1.1
+kubectl set image deployment webapp <container>=dejanualex/gohello:1.1
 
 # after upgrade we should have logs
 kubectl logs deployment/webapp --all-containers
