@@ -1,5 +1,5 @@
 
-* Repo vs. Registry
+## Repo vs. Registry
 
 ```bash
 # Start registry on local machine:
@@ -34,7 +34,7 @@ docker push  localhost:5555/alpine:1.0
 https://hub.docker.com/v2/namespaces/library/repositories/alpine/tags/?page_size=10000
 ```
 
-* K8S: API + Imperative vs. Declarative
+## K8S: API + Imperative vs. Declarative
 
 **Controller-pattern**: k8s is a fully API-driven system, everything is centered around API calls to OPERATORS. In the middle we have the CONTROLLER pattern which handles the reconciliation via. Almost every Kubernetes object includes two nested object fields that govern the object’s configuration: the object `spec` and the object `status`
 
