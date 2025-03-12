@@ -34,7 +34,7 @@ docker push  localhost:5555/alpine:1.0
 https://hub.docker.com/v2/namespaces/library/repositories/alpine/tags/?page_size=10000
 ```
 
-## K8S: API + Imperative vs. Declarative
+## K8S: API
 
 **Controller-pattern**: k8s is a fully API-driven system, everything is centered around API calls to OPERATORS. In the middle we have the CONTROLLER pattern which handles the reconciliation via. Almost every Kubernetes object includes two nested object fields that govern the object’s configuration: the object `spec` and the object `status`
 
@@ -94,3 +94,43 @@ kubectl -n kube-system logs -f kube-controller-manager-docker-desktop
 
 kubectl get --raw /api/v1/componentstatuses | jq .
 ```
+
+## K8S: Imperative vs. Declarative
+
+A Kubernetes object is a "record of intent" - once you create the object, the Kubernetes system will constantly work to ensure that the object exists. kubectl supports imperative and declarative object management:
+
+```bash
+# create deployment
+kubectl create deployment webapp --image=dejanualex/gohello:1.0 --replicas=2
+
+# create svc
+kubectl expose deploy webapp --name=webapp-svc --type="ClusterIP" --port=8080 --target-port=8888
+
+# get svc ip
+kubectl get svc
+
+# create naked curlpod 
+kubectl run curlpod -i --tty --image=dejanualex/curlopenssl:1.0 --rm -- sh
+
+# curl using ip or fqdn of svc
+curl 10.97.218.180:8080/hi
+curl webapp-svc.default.svc.cluster.local:8080/
+curl webapp-svc.default.svc.cluster.local:8080/hi
+
+# patch svc 
+kubectl patch svc webapp-svc -p '{"spec": {"type": "LoadBalancer"}}'
+
+# get logs from deployment
+kubectl logs deployment/webapp --all-containers
+
+# get container name to set the image
+kubectl get po -ojsonpath="{.items[*].spec.containers[*]}" | jq . 
+kubectl edit deploy webapp
+
+# kubectl set image
+kubectl set image deployment webapp <container>=dejanualex/go_hello:1.1
+
+# after upgrade we should have logs
+kubectl logs deployment/webapp --all-containers
+```
+
