@@ -41,6 +41,9 @@ https://hub.docker.com/v2/namespaces/library/repositories/alpine/tags/?page_size
 A **RESOURCE** is an endpoint in the Kubernetes API that stores a collection of API objects of a certain kind...so basically is a Kubernetes object.
 
 ```bash
+# context
+kubectl config get-contexts
+
 # show help and shortnames and embedded doc
 kubectl help
 
@@ -49,8 +52,6 @@ kubectl explain po.spec
 # current state
 kubectl explain po.status
 
-# context
-kubectl config get-contexts
 
 # List the API RESOURCES that are available
 kubectl api-resources
