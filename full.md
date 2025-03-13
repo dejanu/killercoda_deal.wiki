@@ -159,3 +159,39 @@ kubectl patch svc webapp-svc -p '{"spec": {"type": "LoadBalancer"}}'
 
 ```
 
+## Cowsay/Dockersay: image,container,pod
+
+
+```bash
+## Build
+# cowsay
+docker build -t dejanualex/dockersay:1.0 -f cowDockerfile .
+# dockersay
+docker build -t dejanualex/dockersay:2.0 -f Dockerfile .
+
+# inspect
+docker inspect -f '{{.Config.Cmd}}' demo
+docker inspect -f '{{.Config.Entrypoint}}' demo
+
+# cowsay
+docker run dejanualex/dockersay:1.0
+# dockersay
+docker run dejanualex/dockersay:2.0
+```
+
+* Docker hub repo [dejanualex/whalesay](https://hub.docker.com/r/dejanualex/dockersay)
+
+# Kubernetes
+```bash
+# start the app overriding the args
+kubectl run cowsay --image=dejanualex/dockersay:1.0 --restart=Never -- Test me
+
+
+# start the app overriding the command
+kubectl run cowsay --image=dejanualex/dockersay:1.0 --restart=Never --command -- cowsay
+
+# check args and command
+kubectl get po cowsay -ojsonpath="{.spec.containers[0].args}"
+kubectl get po cowsay -ojsonpath="{.spec.containers[0].command}"
+```
+
