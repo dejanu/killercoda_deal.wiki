@@ -197,7 +197,7 @@ kubectl get po cowsay -ojsonpath="{.spec.containers[0].command}"
 
 ```bash
 # Naked po (nginx:80)
-kubectl run basic nginx:alpine3.18-slim
+kubectl run basic --image=nginx:alpine3.18-slim
 
 # ClusterIP
 kubectl expose po basic --name=basic-svc --port=8080 --target-port=80
