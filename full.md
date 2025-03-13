@@ -161,6 +161,7 @@ kubectl patch svc webapp-svc -p '{"spec": {"type": "LoadBalancer"}}'
 
 ## Cowsay/Dockersay: image,container,pod
 
+* Docker hub repo [dejanualex/whalesay](https://hub.docker.com/r/dejanualex/dockersay)
 
 ```bash
 ## Build
@@ -177,12 +178,9 @@ docker inspect -f '{{.Config.Entrypoint}}' demo
 docker run dejanualex/dockersay:1.0
 # dockersay
 docker run dejanualex/dockersay:2.0
-```
 
-* Docker hub repo [dejanualex/whalesay](https://hub.docker.com/r/dejanualex/dockersay)
+## Kubernetes
 
-# Kubernetes
-```bash
 # start the app overriding the args
 kubectl run cowsay --image=dejanualex/dockersay:1.0 --restart=Never -- Test me
 
