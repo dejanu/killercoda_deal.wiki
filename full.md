@@ -229,6 +229,9 @@ kubectl run basic --image=nginx:alpine3.18-slim
 # ClusterIP
 kubectl expose po basic --name=basic-svc --port=8080 --target-port=80
 
+# hierachy
+kubectl tree service basic-svc
+
 # Naked po (curl): 
 # curl using ip or fqdn of svc: service discovery at runtime: my-svc.my-namespace.svc.cluster.local
 kubectl run curlpod -i --tty --image=dejanualex/curlopenssl:1.0 --rm -- sh
