@@ -193,3 +193,22 @@ kubectl get po cowsay -ojsonpath="{.spec.containers[0].args}"
 kubectl get po cowsay -ojsonpath="{.spec.containers[0].command}"
 ```
 
+## Services
+
+```bash
+# Naked po (nginx:80)
+kubectl run basic nginx:alpine3.18-slim
+
+# ClusterIP
+kubectl expose po basic --name=basic-svc --port=8080 --target-port=80
+
+# Naked po (curl): 
+# curl using ip or fqdn of svc: service discovery at runtime: my-svc.my-namespace.svc.cluster.local
+kubectl run curlpod -i --tty --image=dejanualex/curlopenssl:1.0 --rm -- sh
+curl basic-svc.default.svc.cluster.local
+
+# NodePort
+kubectl expose deployment/nginx --port=80 --type=NodePort
+
+# LoadBalancer
+kubectl patch svc basic-svc -p '{"spec": {"type": "LoadBalancer"}}'
