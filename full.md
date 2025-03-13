@@ -199,7 +199,6 @@ kubectl get po cowsay -ojsonpath="{.spec.containers[0].command}"
 # create a deployment for nginx:1.17.8
 kubectl create deployment nginx --image=nginx:1.17.8 --replicas 2
 
-
 # rolling update strategy without downtime: for nginx:1.19.0
 # edit
 kubectl edit deploy nginx
@@ -207,6 +206,17 @@ kubectl edit deploy nginx
 # need to get container name: kubectl set image deployment/<deployment-name> <container-name>=<new-image>
 kubectl get po nginx-798b9865cc-jxsgk -ojsonpath='{.spec.containers[*].name}'
 kubectl set image deployment/nginx nginx=nginx:1.17.8
+
+# show the revision history: Revision numbers + Change-Cause (if annotated) + Timestamps of updates
+kubectl rollout history deployment nginx
+
+# to update the CHANGE-CAUSE
+kubectl set image deployment/nginx  nginx=nginx:1.19.0-perl --record
+
+# rollback to a certain revision
+kubectl rollout undo deployment/nginx --to-revision=2
+
+kubectl annotate deployment nginx kubernetes.io/change-cause="set nginx:1.19.0-perl" --overwrite=true
 ```
 
 
