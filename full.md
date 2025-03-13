@@ -212,3 +212,8 @@ kubectl expose deployment/nginx --port=80 --type=NodePort
 
 # LoadBalancer
 kubectl patch svc basic-svc -p '{"spec": {"type": "LoadBalancer"}}'
+
+# tunnel traffic: forward connection to a local port:8080 to a port on a pod:80 forwards connections from LOCAL_PORT:to a POD_PORT
+# is more generic as it can forward TCP traffic while kubectl proxy can only forward HTTP traffic
+kubectl port-forward pod/basic 8080:80 
+```
