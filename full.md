@@ -213,7 +213,12 @@ kubectl expose deployment/nginx --port=80 --type=NodePort
 # LoadBalancer
 kubectl patch svc basic-svc -p '{"spec": {"type": "LoadBalancer"}}'
 
-# tunnel traffic: forward connection to a local port:8080 to a port on a pod:80 forwards connections from LOCAL_PORT:to a POD_PORT
+# tunnel traffic: forward connection to a local port:8080 to a port on a pod:80: 
+# creates a temporary proxy tunnel between your local machine and the cluster(only while the command is running)
 # is more generic as it can forward TCP traffic while kubectl proxy can only forward HTTP traffic
 kubectl port-forward pod/basic 8080:80 
+
+# expose the API
+# Creates a proxy server or application-level gateway between localhost and the Kubernetes API server (using port p 8888)
+kube proxy -p 8888
 ```
