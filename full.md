@@ -193,6 +193,23 @@ kubectl get po cowsay -ojsonpath="{.spec.containers[0].args}"
 kubectl get po cowsay -ojsonpath="{.spec.containers[0].command}"
 ```
 
+## Deployment
+
+```bash
+# create a deployment for nginx:1.17.8
+kubectl create deployment nginx --image=nginx:1.17.8 --replicas 2
+
+
+# rolling update strategy without downtime: for nginx:1.19.0
+# edit
+kubectl edit deploy nginx
+
+# need to get container name: kubectl set image deployment/<deployment-name> <container-name>=<new-image>
+kubectl get po nginx-798b9865cc-jxsgk -ojsonpath='{.spec.containers[*].name}'
+kubectl set image deployment/nginx nginx=nginx:1.17.8
+```
+
+
 ## Services
 
 ```bash
