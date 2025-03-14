@@ -224,7 +224,7 @@ kubectl annotate deployment nginx kubernetes.io/change-cause="set nginx:1.19.0-p
 
 ```bash
 # Naked po (nginx:80)
-kubectl run basic --image=nginx:alpine3.18-slim
+kubectl run basic --image=nginx:alpine3.18-slim --dry-run=client -oyaml | tee dep.yaml
 
 # ClusterIP
 kubectl expose po basic --name=basic-svc --port=8080 --target-port=80
